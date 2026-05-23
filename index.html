@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Builder</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Portfolio Builder</div>
+    <div class="topbar-actions">
+      <label class="theme-label" for="themeSelect">الثيم</label>
+      <select id="themeSelect" class="select" aria-label="اختيار الثيم">
+        <option value="dark">مظلم</option>
+        <option value="light">مضيء</option>
+        <option value="simple">بسيط</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>بياناتك</h2>
+
+      <form id="profileForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="fullName">الاسم</label>
+          <input id="fullName" name="fullName" type="text" placeholder="مثال: أحمد محمد" />
+        </div>
+
+        <div class="field">
+          <label for="headline">العنوان/المسمى</label>
+          <input id="headline" name="headline" type="text" placeholder="مثال: Frontend Developer" />
+        </div>
+
+        <div class="field">
+          <label for="avatar">الصورة (اختيارية)</label>
+          <input id="avatar" name="avatar" type="file" accept="image/*" />
+          <div class="help">سيتم حفظ الصورة داخل LocalStorage (Base64) داخل هذا المتصفح.</div>
+        </div>
+
+        <div class="field">
+          <label for="bio">السيرة الذاتية</label>
+          <textarea id="bio" name="bio" rows="4" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="skills">المهارات (افصل بينها بفاصلة)</label>
+          <input id="skills" name="skills" type="text" placeholder="مثال: HTML, CSS, JavaScript, React" />
+        </div>
+
+        <div class="field">
+          <label for="projects">المشاريع</label>
+          <div class="projects-editor">
+            <div class="projects-list" id="projectsList"></div>
+
+            <div class="projects-actions">
+              <button type="button" class="btn" id="addProjectBtn">+ إضافة مشروع</button>
+            </div>
+
+            <template id="projectTemplate">
+              <div class="project-item">
+                <div class="field">
+                  <label>عنوان المشروع</label>
+                  <input type="text" class="projectTitle" placeholder="مثال: متجر إلكتروني" />
+                </div>
+                <div class="field">
+                  <label>وصف المشروع</label>
+                  <textarea rows="2" class="projectDesc" placeholder="اكتب وصفًا مختصرًا..."></textarea>
+                </div>
+                <div class="field">
+                  <label>رابط المشروع (اختياري)</label>
+                  <input type="url" class="projectUrl" placeholder="https://..." />
+                </div>
+                <button type="button" class="btn btn-danger removeProjectBtn">حذف</button>
+              </div>
+            </template>
+          </div>
+          <div class="help">يمكنك إضافة أكثر من مشروع. التغييرات ستظهر فورًا في المعاينة.</div>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button type="button" class="btn" id="saveBtn">حفظ</button>
+        <button type="button" class="btn btn-secondary" id="exportBtn">تصدير كموقع لايف</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">إعادة ضبط</button>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="preview">
+      <h2>المعاينة</h2>
+      <div class="card" id="portfolioCard">
+        <div class="hero">
+          <div class="avatar-wrap">
+            <img id="previewAvatar" class="avatar" alt="صورة المستخدم" src="" />
+            <div class="avatar-fallback" id="avatarFallback">—</div>
+          </div>
+          <div class="hero-text">
+            <h1 id="previewName" class="name">اسمك هنا</h1>
+            <p id="previewHeadline" class="headline">العنوان/المسمى</p>
+          </div>
+        </div>
+
+        <div class="bio" id="previewBio">
+          نبذة قصيرة عنك...
+        </div>
+
+        <div class="block">
+          <h3>المهارات</h3>
+          <div class="tags" id="previewSkills"></div>
+        </div>
+
+        <div class="block">
+          <h3>المشاريع</h3>
+          <div class="projects" id="previewProjects"></div>
+        </div>
+
+        <div class="footer-note">تم إنشاء البورتفوليو باستخدام Portfolio Builder</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
+
